@@ -1,0 +1,102 @@
+<!--To-Do List Application Develop a task management application where users can add, manage, and delete tasks. HTML: Create an input field for new tasks, an "Add" button, and a list or table to display current tasks.CSS: Style the list items and add features like 
+marking tasks as complete (e.g., a strikethrough effect) and delete buttons for individual items.JavaScript: Handle user input. Use event listeners to add new tasks dynamically to the list. Implement functionality to mark tasks as completedand remove them. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List Application</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: brown;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+    }
+    .todo-container {
+      background: white;
+      padding: 20px;
+      border-radius: 30px;
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      width: 70%;
+      padding: 8px;
+      border: 1px solid black;
+      border-radius: 4px;
+    }
+    button {
+      padding: 8px 12px;
+      margin-left: 8px;
+      border: none;
+      background: limegreen;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: green;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+    li {
+      background: white;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: solid black;
+      border-radius: 5px;
+    }
+    li.completed span {
+      text-decoration: line-through;
+      color: gray;
+    }
+    .delete-btn {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .delete-btn:hover {
+      background: red;
+    }
+    span {
+    border-radius: 5px;
+    background: darkred;
+    color: white;
+    width: 59px;
+    text-align: center;
+}
+  </style>
+</head>
+<body>
+  <div class="todo-container">
+    <h2>My To-Do List</h2>
+    <input type="text" id="taskInput" placeholder="Enter a new task">
+    <button id="addBtn">Add</button>
+    <ul id="taskList"></ul>
+  </div>
+  <script>
+document.getElementById("addBtn").onclick = function() {
+    let li = document.createElement("li");
+    let text = document.getElementById("taskInput").value;
+    li.innerHTML = text + " <span onclick='this.parentElement.remove()'>Delete</span>";
+    document.getElementById("taskList").appendChild(li);
+}
+</script>
+</body>
+</html>
